@@ -28,9 +28,5 @@ Thumbs.db
 # Project
 orchestrator-result.json
 data/demo_cache.json
-*.db
-*.db-shm
-*.db-wal
-
 # Claude Code
 .claude/
