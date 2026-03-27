@@ -1,0 +1,100 @@
+{
+  "products": [
+    {
+      "product_id": "CAT-001",
+      "species": "Tuber magnatum",
+      "common_name": "White Alba Truffle",
+      "grade": "premium",
+      "price_per_kg": {
+        "A": 6500,
+        "B": 5800,
+        "C": 7200
+      },
+      "current_stock_g": 800,
+      "origin": "Alba, Piedmont",
+      "certifications": ["DOP Alba", "EU Organic"],
+      "season": "October - January",
+      "export_restrictions": ["CITES_check_required_for_non_EU"]
+    },
+    {
+      "product_id": "CAT-002",
+      "species": "Tuber melanosporum",
+      "common_name": "Black Winter Périgord Truffle",
+      "grade": "premium",
+      "price_per_kg": {
+        "A": 900,
+        "B": 980,
+        "C": 1100
+      },
+      "current_stock_g": 3200,
+      "origin": "Périgord, France",
+      "certifications": ["IGP Périgord", "EU Organic"],
+      "season": "November - March",
+      "export_restrictions": []
+    },
+    {
+      "product_id": "CAT-003",
+      "species": "Tuber melanosporum",
+      "common_name": "Black Winter Norcia Truffle",
+      "grade": "standard",
+      "price_per_kg": {
+        "A": 850,
+        "B": 920,
+        "C": 1050
+      },
+      "current_stock_g": 2500,
+      "origin": "Norcia, Umbria",
+      "certifications": ["DOP Norcia", "EU Organic"],
+      "season": "November - March",
+      "export_restrictions": []
+    },
+    {
+      "product_id": "CAT-004",
+      "species": "Tuber aestivum",
+      "common_name": "Black Summer Truffle",
+      "grade": "standard",
+      "price_per_kg": {
+        "A": 350,
+        "B": 400,
+        "C": 480
+      },
+      "current_stock_g": 5000,
+      "origin": "Spoleto, Umbria",
+      "certifications": ["EU Organic"],
+      "season": "May - September",
+      "export_restrictions": []
+    },
+    {
+      "product_id": "CAT-005",
+      "species": "Tuber uncinatum",
+      "common_name": "Burgundy Truffle",
+      "grade": "standard",
+      "price_per_kg": {
+        "A": 450,
+        "B": 500,
+        "C": 580
+      },
+      "current_stock_g": 1800,
+      "origin": "Langhe, Piedmont",
+      "certifications": ["EU Organic"],
+      "season": "September - December",
+      "export_restrictions": []
+    },
+    {
+      "product_id": "CAT-006",
+      "species": "N/A",
+      "common_name": "Premium Truffle Oil (Infused)",
+      "grade": "cooking",
+      "price_per_kg": {
+        "A": 120,
+        "B": 140,
+        "C": 160
+      },
+      "current_stock_g": 10000,
+      "origin": "Alba, Piedmont",
+      "certifications": ["EU Food Safety"],
+      "season": "Year-round",
+      "export_restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "alerts": [
+    {
+      "id": "ALT-001",
+      "type": "anomaly",
+      "source_agent": "AnomalyDetector",
+      "related_entity": "ORD-2026-0148",
+      "summary": "Order volume 3.2x historical average for Hotel Cipriani. Total EUR 5,084 exceeds EUR 5,000 threshold.",
+      "detail": "Order volume 3.2x historical average for Hotel Cipriani. Total EUR 5,084 exceeds EUR 5,000 threshold. Possible Biennale prep but requires verification.",
+      "options": ["approve", "call_first", "reject"],
+      "created_at": "2026-03-18T10:00:00Z",
+      "status": "pending"
+    },
+    {
+      "id": "ALT-002",
+      "type": "order",
+      "source_agent": "OrderIntake",
+      "related_entity": "ORD-2026-0149",
+      "summary": "First order from Noma Copenhagen. New client with no payment history.",
+      "detail": "First order from Noma Copenhagen. New client with no payment history. Requires human review and credit check.",
+      "options": ["approve", "call_first", "reject"],
+      "created_at": "2026-03-19T15:45:00Z",
+      "status": "pending"
+    },
+    {
+      "id": "ALT-003",
+      "type": "payment",
+      "source_agent": "PaymentTracker",
+      "related_entity": "INV-2026-0084",
+      "summary": "Invoice INV-2026-0084 is overdue — EUR 1819.63",
+      "detail": "Due date: 2026-03-09. Client: Hotel Le Sirenuse.",
+      "options": ["contact_client", "escalate", "write_off"],
+      "created_at": "2026-02-07T00:00:00Z",
+      "status": "pending"
+    },
+    {
+      "id": "ALT-004",
+      "type": "payment",
+      "source_agent": "PaymentTracker",
+      "related_entity": "INV-2026-0085",
+      "summary": "Invoice INV-2026-0085 is overdue — EUR 1464.00",
+      "detail": "Due date: 2026-03-14. Client: Eataly.",
+      "options": ["contact_client", "escalate", "write_off"],
+      "created_at": "2026-01-13T00:00:00Z",
+      "status": "pending"
+    },
+    {
+      "id": "ALT-005",
+      "type": "payment",
+      "source_agent": "PaymentTracker",
+      "related_entity": "INV-2026-0086",
+      "summary": "Invoice INV-2026-0086 is overdue_critical — EUR 2404.93",
+      "detail": "Due date: 2026-02-14. Client: Gucci Osteria da Massimo Bottura.",
+      "options": ["contact_client", "escalate", "write_off"],
+      "created_at": "2026-01-15T00:00:00Z",
+      "status": "pending"
+    }
+  ],
+  "total_pending": 5
+}

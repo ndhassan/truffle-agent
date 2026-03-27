@@ -1,0 +1,202 @@
+{
+  "invoices": [
+    {
+      "invoice_id": "INV-2026-0078",
+      "order_id": "ORD-2026-0140",
+      "client_id": "CLI-004",
+      "client_name": "Four Seasons Milan",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 200, "unit_price_kg": 6500, "line_total": 1300},
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 500, "unit_price_kg": 900, "line_total": 450}
+      ],
+      "subtotal": 1750,
+      "discount": 87.50,
+      "tax": 365.75,
+      "shipping": 0,
+      "total": 2028.25,
+      "payment_terms": "net_30",
+      "issue_date": "2026-02-05",
+      "due_date": "2026-03-07",
+      "status": "paid",
+      "compliance_docs": ["CERT-LOT-2026-012"]
+    },
+    {
+      "invoice_id": "INV-2026-0079",
+      "order_id": "ORD-2026-0141",
+      "client_id": "CLI-001",
+      "client_name": "Ristorante Da Vittorio",
+      "items": [
+        {"product_id": "CAT-003", "species": "Tuber melanosporum", "quantity_g": 400, "unit_price_kg": 920, "line_total": 368}
+      ],
+      "subtotal": 368,
+      "discount": 0,
+      "tax": 80.96,
+      "shipping": 15,
+      "total": 463.96,
+      "payment_terms": "net_30",
+      "issue_date": "2026-02-10",
+      "due_date": "2026-03-12",
+      "status": "paid",
+      "compliance_docs": ["CERT-LOT-2026-015"]
+    },
+    {
+      "invoice_id": "INV-2026-0080",
+      "order_id": "ORD-2026-0142",
+      "client_id": "CLI-006",
+      "client_name": "Eataly",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 1500, "unit_price_kg": 980, "line_total": 1470},
+        {"product_id": "CAT-004", "species": "Tuber aestivum", "quantity_g": 2000, "unit_price_kg": 400, "line_total": 800},
+        {"product_id": "CAT-006", "species": "N/A", "quantity_g": 3000, "unit_price_kg": 140, "line_total": 420}
+      ],
+      "subtotal": 2690,
+      "discount": 0,
+      "tax": 591.80,
+      "shipping": 0,
+      "total": 3281.80,
+      "payment_terms": "net_60",
+      "issue_date": "2026-02-15",
+      "due_date": "2026-04-16",
+      "status": "issued",
+      "compliance_docs": ["CERT-LOT-2026-018"]
+    },
+    {
+      "invoice_id": "INV-2026-0081",
+      "order_id": "ORD-2026-0143",
+      "client_id": "CLI-002",
+      "client_name": "Hotel Le Sirenuse",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 150, "unit_price_kg": 6500, "line_total": 975},
+        {"product_id": "CAT-005", "species": "Tuber uncinatum", "quantity_g": 300, "unit_price_kg": 450, "line_total": 135}
+      ],
+      "subtotal": 1110,
+      "discount": 55.50,
+      "tax": 231.99,
+      "shipping": 0,
+      "total": 1286.49,
+      "payment_terms": "net_30",
+      "issue_date": "2026-02-20",
+      "due_date": "2026-03-22",
+      "status": "paid",
+      "compliance_docs": ["CERT-LOT-2026-020"]
+    },
+    {
+      "invoice_id": "INV-2026-0082",
+      "order_id": "ORD-2026-0144",
+      "client_id": "CLI-003",
+      "client_name": "Gucci Osteria da Massimo Bottura",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 800, "unit_price_kg": 900, "line_total": 720},
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 100, "unit_price_kg": 6500, "line_total": 650}
+      ],
+      "subtotal": 1370,
+      "discount": 68.50,
+      "tax": 286.33,
+      "shipping": 0,
+      "total": 1587.83,
+      "payment_terms": "net_30",
+      "issue_date": "2026-02-14",
+      "due_date": "2026-03-16",
+      "status": "paid",
+      "compliance_docs": ["CERT-LOT-2026-022"]
+    },
+    {
+      "invoice_id": "INV-2026-0083",
+      "order_id": "ORD-2026-0145",
+      "client_id": "CLI-007",
+      "client_name": "Rinaldi Imports UK",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 2000, "unit_price_kg": 1100, "line_total": 2200},
+        {"product_id": "CAT-004", "species": "Tuber aestivum", "quantity_g": 1500, "unit_price_kg": 480, "line_total": 720}
+      ],
+      "subtotal": 2920,
+      "discount": 0,
+      "tax": 0,
+      "shipping": 65,
+      "total": 2985,
+      "payment_terms": "net_60",
+      "issue_date": "2026-03-01",
+      "due_date": "2026-04-30",
+      "status": "issued",
+      "compliance_docs": ["CERT-LOT-2026-025", "PHYTO-UK-2026-008", "EUR1-UK-2026-011"]
+    },
+    {
+      "invoice_id": "INV-2026-0084",
+      "order_id": "ORD-2026-0135",
+      "client_id": "CLI-002",
+      "client_name": "Hotel Le Sirenuse",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 200, "unit_price_kg": 6500, "line_total": 1300},
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 300, "unit_price_kg": 900, "line_total": 270}
+      ],
+      "subtotal": 1570,
+      "discount": 78.50,
+      "tax": 328.13,
+      "shipping": 0,
+      "total": 1819.63,
+      "payment_terms": "net_30",
+      "issue_date": "2026-02-07",
+      "due_date": "2026-03-09",
+      "status": "overdue",
+      "compliance_docs": ["CERT-LOT-2026-027"]
+    },
+    {
+      "invoice_id": "INV-2026-0085",
+      "order_id": "ORD-2026-0136",
+      "client_id": "CLI-006",
+      "client_name": "Eataly",
+      "items": [
+        {"product_id": "CAT-004", "species": "Tuber aestivum", "quantity_g": 3000, "unit_price_kg": 400, "line_total": 1200}
+      ],
+      "subtotal": 1200,
+      "discount": 0,
+      "tax": 264,
+      "shipping": 0,
+      "total": 1464,
+      "payment_terms": "net_60",
+      "issue_date": "2026-01-13",
+      "due_date": "2026-03-14",
+      "status": "overdue",
+      "compliance_docs": ["CERT-LOT-2026-029"]
+    },
+    {
+      "invoice_id": "INV-2026-0086",
+      "order_id": "ORD-2026-0137",
+      "client_id": "CLI-003",
+      "client_name": "Gucci Osteria da Massimo Bottura",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 250, "unit_price_kg": 6500, "line_total": 1625},
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 500, "unit_price_kg": 900, "line_total": 450}
+      ],
+      "subtotal": 2075,
+      "discount": 103.75,
+      "tax": 433.68,
+      "shipping": 0,
+      "total": 2404.93,
+      "payment_terms": "net_30",
+      "issue_date": "2026-01-15",
+      "due_date": "2026-02-14",
+      "status": "overdue_critical",
+      "compliance_docs": ["CERT-LOT-2026-031"]
+    },
+    {
+      "invoice_id": "INV-2026-0087",
+      "order_id": "ORD-2026-0146",
+      "client_id": "CLI-004",
+      "client_name": "Four Seasons Milan",
+      "items": [
+        {"product_id": "CAT-003", "species": "Tuber melanosporum", "quantity_g": 600, "unit_price_kg": 850, "line_total": 510}
+      ],
+      "subtotal": 510,
+      "discount": 25.50,
+      "tax": 106.59,
+      "shipping": 0,
+      "total": 591.09,
+      "payment_terms": "net_30",
+      "issue_date": "2026-03-20",
+      "due_date": "2026-04-19",
+      "status": "draft",
+      "compliance_docs": []
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "payments": [
+    {
+      "payment_id": "PAY-2026-0030",
+      "invoice_id": "INV-2026-0078",
+      "amount": 2028.25,
+      "date": "2026-03-05",
+      "method": "bank_transfer",
+      "reference": "BNTRF-20260305-FS-MILAN",
+      "status": "matched"
+    },
+    {
+      "payment_id": "PAY-2026-0031",
+      "invoice_id": "INV-2026-0079",
+      "amount": 463.96,
+      "date": "2026-03-10",
+      "method": "bank_transfer",
+      "reference": "BNTRF-20260310-DV-BERG",
+      "status": "matched"
+    },
+    {
+      "payment_id": "PAY-2026-0032",
+      "invoice_id": "INV-2026-0081",
+      "amount": 1286.49,
+      "date": "2026-03-18",
+      "method": "wire",
+      "reference": "WIRE-20260318-SIRENUSE",
+      "status": "matched"
+    },
+    {
+      "payment_id": "PAY-2026-0033",
+      "invoice_id": "INV-2026-0082",
+      "amount": 1587.83,
+      "date": "2026-03-14",
+      "method": "bank_transfer",
+      "reference": "BNTRF-20260314-GUCCI-FI",
+      "status": "matched"
+    },
+    {
+      "payment_id": "PAY-2026-0034",
+      "invoice_id": "INV-2026-0080",
+      "amount": 3281.80,
+      "date": "2026-03-12",
+      "method": "bank_transfer",
+      "reference": "BNTRF-20260312-EATALY",
+      "status": "matched"
+    },
+    {
+      "payment_id": "PAY-2026-0035",
+      "invoice_id": "INV-2026-0084",
+      "amount": 900.00,
+      "date": "2026-03-15",
+      "method": "bank_transfer",
+      "reference": "BNTRF-20260315-SIRENUSE-P",
+      "status": "partial"
+    },
+    {
+      "payment_id": "PAY-2026-0036",
+      "invoice_id": null,
+      "amount": 750.00,
+      "date": "2026-03-19",
+      "method": "wire",
+      "reference": "WIRE-20260319-UNKNOWN-REF",
+      "status": "unmatched"
+    },
+    {
+      "payment_id": "PAY-2026-0037",
+      "invoice_id": "INV-2026-0085",
+      "amount": 1464.00,
+      "date": "2026-03-20",
+      "method": "bank_transfer",
+      "reference": "BNTRF-20260320-EATALY-FULL",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "suppliers": [
+    {
+      "supplier_id": "SUP-001",
+      "name": "Giovanni Ferraro",
+      "type": "hunter",
+      "zone": "Langhe",
+      "region": "Piedmont",
+      "species_available": ["Tuber magnatum", "Tuber uncinatum"],
+      "avg_price_per_kg": {
+        "Tuber magnatum": 4800,
+        "Tuber uncinatum": 320
+      },
+      "reliability_score": 0.95,
+      "last_delivery_date": "2026-03-18",
+      "certifications": [
+        {"type": "PDO Alba", "status": "valid", "expires": "2026-12-01"},
+        {"type": "EU Organic", "status": "valid", "expires": "2027-06-15"}
+      ],
+      "contact_method": "phone",
+      "relationship_years": 15,
+      "notes": "Top hunter in Langhe. Only works with trusted buyers. Premium quality."
+    },
+    {
+      "supplier_id": "SUP-002",
+      "name": "Maria Colombo",
+      "type": "hunter",
+      "zone": "Monferrato",
+      "region": "Piedmont",
+      "species_available": ["Tuber magnatum", "Tuber melanosporum"],
+      "avg_price_per_kg": {
+        "Tuber magnatum": 5000,
+        "Tuber melanosporum": 720
+      },
+      "reliability_score": 0.92,
+      "last_delivery_date": "2026-03-15",
+      "certifications": [
+        {"type": "PDO Alba", "status": "valid", "expires": "2026-11-30"}
+      ],
+      "contact_method": "whatsapp",
+      "relationship_years": 12,
+      "notes": "Experienced hunter with trained dog Fido. Consistent quality."
+    },
+    {
+      "supplier_id": "SUP-003",
+      "name": "Paolo Bianchi",
+      "type": "hunter",
+      "zone": "Norcia",
+      "region": "Umbria",
+      "species_available": ["Tuber melanosporum", "Tuber aestivum"],
+      "avg_price_per_kg": {
+        "Tuber melanosporum": 680,
+        "Tuber aestivum": 250
+      },
+      "reliability_score": 0.88,
+      "last_delivery_date": "2026-03-10",
+      "certifications": [
+        {"type": "DOP Norcia", "status": "valid", "expires": "2026-09-30"},
+        {"type": "EU Organic", "status": "valid", "expires": "2026-08-15"}
+      ],
+      "contact_method": "phone",
+      "relationship_years": 8,
+      "notes": "Reliable Umbrian hunter. Specializes in black winter truffles."
+    },
+    {
+      "supplier_id": "SUP-004",
+      "name": "Luca Moretti",
+      "type": "hunter",
+      "zone": "Alba",
+      "region": "Piedmont",
+      "species_available": ["Tuber magnatum"],
+      "avg_price_per_kg": {
+        "Tuber magnatum": 5200
+      },
+      "reliability_score": 0.90,
+      "last_delivery_date": "2026-03-05",
+      "certifications": [
+        {"type": "PDO Alba", "status": "valid", "expires": "2026-12-15"}
+      ],
+      "contact_method": "phone",
+      "relationship_years": 20,
+      "notes": "Veteran hunter. Alba white truffle specialist. Limited availability."
+    },
+    {
+      "supplier_id": "SUP-005",
+      "name": "Cooperativa Tartufai del Monferrato",
+      "type": "cooperative",
+      "zone": "Monferrato",
+      "region": "Piedmont",
+      "species_available": ["Tuber magnatum", "Tuber melanosporum", "Tuber uncinatum"],
+      "avg_price_per_kg": {
+        "Tuber magnatum": 5100,
+        "Tuber melanosporum": 750,
+        "Tuber uncinatum": 340
+      },
+      "reliability_score": 0.85,
+      "last_delivery_date": "2026-03-12",
+      "certifications": [
+        {"type": "EU Organic", "status": "valid", "expires": "2026-07-20"},
+        {"type": "PDO Alba", "status": "expired", "expires": "2026-02-28"}
+      ],
+      "contact_method": "email",
+      "relationship_years": 6,
+      "notes": "Medium cooperative. Good volume capacity. PDO cert recently expired — renewal pending."
+    },
+    {
+      "supplier_id": "SUP-006",
+      "name": "Consorzio Tartufo Nero di Norcia",
+      "type": "cooperative",
+      "zone": "Norcia",
+      "region": "Umbria",
+      "species_available": ["Tuber melanosporum", "Tuber aestivum"],
+      "avg_price_per_kg": {
+        "Tuber melanosporum": 700,
+        "Tuber aestivum": 260
+      },
+      "reliability_score": 0.82,
+      "last_delivery_date": "2026-03-08",
+      "certifications": [
+        {"type": "DOP Norcia", "status": "valid", "expires": "2026-10-15"},
+        {"type": "EU Organic", "status": "valid", "expires": "2027-01-30"}
+      ],
+      "contact_method": "email",
+      "relationship_years": 5,
+      "notes": "Large cooperative. Best prices for black winter Norcia. Can handle bulk."
+    },
+    {
+      "supplier_id": "SUP-007",
+      "name": "Associazione Tartufai Toscani",
+      "type": "cooperative",
+      "zone": "San Miniato",
+      "region": "Tuscany",
+      "species_available": ["Tuber magnatum", "Tuber aestivum", "Tuber uncinatum"],
+      "avg_price_per_kg": {
+        "Tuber magnatum": 5400,
+        "Tuber aestivum": 280,
+        "Tuber uncinatum": 350
+      },
+      "reliability_score": 0.78,
+      "last_delivery_date": "2026-02-20",
+      "certifications": [
+        {"type": "EU Organic", "status": "valid", "expires": "2026-04-10"}
+      ],
+      "contact_method": "email",
+      "relationship_years": 3,
+      "notes": "Tuscan cooperative. Organic cert expiring soon. Newer relationship."
+    },
+    {
+      "supplier_id": "SUP-008",
+      "name": "Truffe de France SARL",
+      "type": "intermediary",
+      "zone": "Périgord",
+      "region": "France",
+      "species_available": ["Tuber melanosporum"],
+      "avg_price_per_kg": {
+        "Tuber melanosporum": 820
+      },
+      "reliability_score": 0.75,
+      "last_delivery_date": "2026-03-01",
+      "certifications": [
+        {"type": "IGP Périgord", "status": "valid", "expires": "2027-03-01"},
+        {"type": "EU Organic", "status": "valid", "expires": "2026-12-31"}
+      ],
+      "contact_method": "email",
+      "relationship_years": 4,
+      "notes": "French intermediary. Périgord black truffle specialist. Higher prices but premium quality."
+    },
+    {
+      "supplier_id": "SUP-009",
+      "name": "Tartufi Trading Piemonte",
+      "type": "intermediary",
+      "zone": "Alba",
+      "region": "Piedmont",
+      "species_available": ["Tuber magnatum", "Tuber melanosporum", "Tuber aestivum", "Tuber uncinatum"],
+      "avg_price_per_kg": {
+        "Tuber magnatum": 5600,
+        "Tuber melanosporum": 800,
+        "Tuber aestivum": 300,
+        "Tuber uncinatum": 370
+      },
+      "reliability_score": 0.72,
+      "last_delivery_date": "2026-03-14",
+      "certifications": [
+        {"type": "PDO Alba", "status": "valid", "expires": "2026-12-01"}
+      ],
+      "contact_method": "phone",
+      "relationship_years": 2,
+      "notes": "Middleman with wide network. Higher margins but fast sourcing. Competitive pricing."
+    },
+    {
+      "supplier_id": "SUP-010",
+      "name": "Mediterranean Truffle Brokers",
+      "type": "intermediary",
+      "zone": "Spoleto",
+      "region": "Umbria",
+      "species_available": ["Tuber melanosporum", "Tuber aestivum"],
+      "avg_price_per_kg": {
+        "Tuber melanosporum": 760,
+        "Tuber aestivum": 270
+      },
+      "reliability_score": 0.68,
+      "last_delivery_date": "2026-02-15",
+      "certifications": [
+        {"type": "EU Organic", "status": "expired", "expires": "2025-12-31"}
+      ],
+      "contact_method": "email",
+      "relationship_years": 1,
+      "notes": "New intermediary. Competitive prices but organic cert expired. Verify quality carefully."
+    }
+  ]
+}

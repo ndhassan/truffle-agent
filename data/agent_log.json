@@ -1,0 +1,104 @@
+{
+  "log": [
+    {
+      "timestamp": "2026-03-21T09:00:12Z",
+      "agent": "OrderIntake",
+      "action": "parsed_order",
+      "order_id": "ORD-2026-0151",
+      "detail": "Parsed order from Gucci Osteria. 600g Black Winter Périgord, delivery to Florence.",
+      "result": "auto_approved",
+      "requires_human": false,
+      "duration_ms": 2150
+    },
+    {
+      "timestamp": "2026-03-21T09:05:34Z",
+      "agent": "InvoiceGenerator",
+      "action": "generated_invoice",
+      "invoice_id": "INV-2026-0087",
+      "detail": "Generated draft invoice for Four Seasons Milan. Subtotal EUR 510, Tier A pricing applied.",
+      "result": "auto_approved",
+      "requires_human": false,
+      "duration_ms": 180
+    },
+    {
+      "timestamp": "2026-03-21T09:12:08Z",
+      "agent": "ComplianceChecker",
+      "action": "checked_compliance",
+      "order_id": "ORD-2026-0145",
+      "detail": "UK export compliance check for Rinaldi Imports. Post-Brexit tariff 8% applied. All certs valid.",
+      "result": "all_clear",
+      "requires_human": false,
+      "duration_ms": 120
+    },
+    {
+      "timestamp": "2026-03-21T09:18:45Z",
+      "agent": "AnomalyDetector",
+      "action": "flagged_anomaly",
+      "order_id": "ORD-2026-0148",
+      "detail": "Hotel Cipriani order volume 3.2x historical average. Anomaly score 0.72. Possible Biennale prep.",
+      "result": "flagged_for_human",
+      "requires_human": true,
+      "duration_ms": 250
+    },
+    {
+      "timestamp": "2026-03-21T09:25:00Z",
+      "agent": "OrderIntake",
+      "action": "parsed_order",
+      "order_id": "ORD-2026-0149",
+      "detail": "Parsed first order from Noma Copenhagen. New client flagged for review.",
+      "result": "flagged_for_human",
+      "requires_human": true,
+      "duration_ms": 1890
+    },
+    {
+      "timestamp": "2026-03-21T09:32:15Z",
+      "agent": "PaymentTracker",
+      "action": "sent_reminder",
+      "invoice_id": "INV-2026-0085",
+      "detail": "Payment reminder drafted for Eataly. Invoice INV-2026-0085 overdue by 7 days. EUR 1,464.",
+      "result": "reminder_sent",
+      "requires_human": false,
+      "duration_ms": 1650
+    },
+    {
+      "timestamp": "2026-03-21T09:40:30Z",
+      "agent": "PaymentTracker",
+      "action": "sent_reminder",
+      "invoice_id": "INV-2026-0086",
+      "detail": "Critical overdue alert for Gucci Osteria. INV-2026-0086 overdue 35 days. EUR 1,877.58. Escalated to human.",
+      "result": "flagged_for_human",
+      "requires_human": true,
+      "duration_ms": 280
+    },
+    {
+      "timestamp": "2026-03-21T09:48:00Z",
+      "agent": "ComplianceChecker",
+      "action": "checked_compliance",
+      "order_id": "ORD-2026-0149",
+      "detail": "Denmark (EU) export check for Noma Copenhagen. EUR1 form required. All certifications valid.",
+      "result": "all_clear",
+      "requires_human": false,
+      "duration_ms": 95
+    },
+    {
+      "timestamp": "2026-03-21T09:55:20Z",
+      "agent": "Procurement",
+      "action": "matched_suppliers",
+      "order_id": "ORD-2026-0148",
+      "detail": "Matched 3 suppliers for Hotel Cipriani volume order. Top match: Giovanni Ferraro (score 0.91).",
+      "result": "flagged_for_human",
+      "requires_human": true,
+      "duration_ms": 2800
+    },
+    {
+      "timestamp": "2026-03-21T10:02:45Z",
+      "agent": "OrderIntake",
+      "action": "parsed_order",
+      "order_id": "ORD-2026-0152",
+      "detail": "Parsed order from Hotel Le Sirenuse. 100g White Alba + 250g Black Norcia, delivery to Positano.",
+      "result": "auto_approved",
+      "requires_human": false,
+      "duration_ms": 1920
+    }
+  ]
+}

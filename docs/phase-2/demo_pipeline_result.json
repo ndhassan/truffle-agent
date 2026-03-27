@@ -1,0 +1,116 @@
+{
+  "pipeline_id": "PL-2026-0001",
+  "order_text": "Ristorante Da Vittorio needs 500g black winter truffle, delivery to Bergamo by March 25, budget EUR 600",
+  "status": "complete",
+  "current_step": 4,
+  "total_steps": 4,
+  "steps": [
+    {
+      "step": 1,
+      "agent": "OrderIntake",
+      "status": "complete",
+      "duration_ms": 2340,
+      "result": {
+        "order_id": "ORD-2026-0155",
+        "client_id": "CLI-001",
+        "client_name": "Ristorante Da Vittorio",
+        "items": [
+          {
+            "product_id": "CAT-002",
+            "species": "Tuber melanosporum",
+            "quantity_g": 500,
+            "unit_price_kg": 900,
+            "line_total": 450.0
+          }
+        ],
+        "subtotal": 450.0,
+        "delivery_date": "2026-03-25",
+        "destination": "Bergamo, Italy",
+        "special_instructions": "",
+        "status": "approved",
+        "created_at": "2026-03-21T12:00:00Z",
+        "flags": [],
+        "requires_human": false,
+        "agent_reasoning": "Client matched: Ristorante Da Vittorio (Tier A). Standard order. All validations passed."
+      },
+      "requires_human": false
+    },
+    {
+      "step": 2,
+      "agent": "InvoiceGenerator",
+      "status": "complete",
+      "duration_ms": 80,
+      "result": {
+        "invoice_id": "INV-2026-0090",
+        "order_id": "ORD-2026-0155",
+        "client_id": "CLI-001",
+        "client_name": "Ristorante Da Vittorio",
+        "items": [
+          {
+            "product_id": "CAT-002",
+            "species": "Tuber melanosporum",
+            "quantity_g": 500,
+            "unit_price_kg": 900,
+            "line_total": 450.0
+          }
+        ],
+        "subtotal": 450.0,
+        "discount": 22.5,
+        "tax": 94.05,
+        "shipping": 0,
+        "total": 521.55,
+        "payment_terms": "net_30",
+        "issue_date": "2026-03-21",
+        "due_date": "2026-04-20",
+        "status": "draft",
+        "compliance_docs": [],
+        "requires_human": false,
+        "agent_reasoning": "Invoice generated. Tier A discount 5% applied. Domestic tax 22%. No shipping (domestic)."
+      },
+      "requires_human": false
+    },
+    {
+      "step": 3,
+      "agent": "ComplianceChecker",
+      "status": "complete",
+      "duration_ms": 15,
+      "result": {
+        "order_id": "ORD-2026-0155",
+        "destination": "Bergamo, Italy",
+        "region": "domestic",
+        "compliance_status": "compliant",
+        "checks": [
+          {"type": "tariff_rate", "value": "0%", "status": "pass"},
+          {"type": "certification", "value": "none_required", "status": "pass"}
+        ],
+        "documents_prepared": [],
+        "requires_human": false,
+        "agent_reasoning": "Domestic shipment. No tariffs. No export certifications required. Fully compliant."
+      },
+      "requires_human": false
+    },
+    {
+      "step": 4,
+      "agent": "AnomalyDetector",
+      "status": "complete",
+      "duration_ms": 12,
+      "result": {
+        "order_id": "ORD-2026-0155",
+        "anomaly_score": 0.08,
+        "severity": "none",
+        "flags": [],
+        "client_health": {
+          "payment_reliability": 0.95,
+          "order_trend": "stable",
+          "risk_level": "low",
+          "lifetime_value": 22400
+        },
+        "requires_human": false,
+        "agent_reasoning": "No anomalies detected. Established client with excellent payment history. Order volume within normal range."
+      },
+      "requires_human": false
+    }
+  ],
+  "human_actions_required": [],
+  "summary": "Order processed. Invoice INV-2026-0090 issued. No flags."
+}

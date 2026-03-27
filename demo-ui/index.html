@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TartufAI — Operations Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="header-left">
+            <h1>TartufAI</h1>
+            <span class="subtitle">Operations Dashboard</span>
+        </div>
+        <div class="header-controls">
+            <span class="live-dot">Live</span>
+            <button id="cache-btn">Cache Demo</button>
+        </div>
+    </header>
+
+    <!-- Layout: Sidebar + Content -->
+    <div class="layout">
+        <nav id="sidebar">
+            <button class="nav-btn active" data-view="dashboard">
+                <span class="nav-icon">&#9632;</span>
+                <span class="nav-label">Dashboard</span>
+            </button>
+            <button class="nav-btn" data-view="demo">
+                <span class="nav-icon">&#9654;</span>
+                <span class="nav-label">Live Demo</span>
+            </button>
+            <button class="nav-btn" data-view="alerts">
+                <span class="nav-icon">!</span>
+                <span class="nav-label">Alerts</span>
+                <span class="nav-badge" id="alerts-badge" style="display:none">0</span>
+            </button>
+            <button class="nav-btn" data-view="orders">
+                <span class="nav-icon">&#9744;</span>
+                <span class="nav-label">Orders</span>
+            </button>
+            <button class="nav-btn" data-view="agents">
+                <span class="nav-icon">&#9881;</span>
+                <span class="nav-label">Agent Log</span>
+            </button>
+            <button class="nav-btn" data-view="invoices">
+                <span class="nav-icon">&#8364;</span>
+                <span class="nav-label">Invoices</span>
+            </button>
+            <button class="nav-btn" data-view="procurement">
+                <span class="nav-icon">&#9733;</span>
+                <span class="nav-label">Procurement</span>
+            </button>
+            <button class="nav-btn" data-view="chat">
+                <span class="nav-icon">&#9993;</span>
+                <span class="nav-label">Assistant</span>
+            </button>
+        </nav>
+
+        <main id="content">
+
+            <!-- ========== VIEW: DASHBOARD ========== -->
+            <div id="view-dashboard" class="view active">
+                <div class="view-header">
+                    <h2>Business Overview</h2>
+                    <span class="count">TartufAI — Order-to-Cash</span>
+                </div>
+                <div class="kpi-row" id="kpi-row"></div>
+                <div class="dashboard-section" style="margin-bottom:20px">
+                    <h3>Today's Production</h3>
+                    <div id="production-today"></div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-section">
+                        <h3>Product Catalog & Pricing</h3>
+                        <div id="catalog-container"></div>
+                    </div>
+                    <div class="dashboard-section">
+                        <h3>Recent Activity</h3>
+                        <div id="recent-activity"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== VIEW: LIVE DEMO ========== -->
+            <div id="view-demo" class="view">
+                <div class="view-header">
+                    <h2>Live Demo</h2>
+                    <span class="count">TartufAI Order-to-Cash Pipeline</span>
+                </div>
+
+                <!-- Input Section -->
+                <div class="demo-input-section">
+                    <label for="demo-textarea">Enter a new order (natural language):</label>
+                    <textarea id="demo-textarea" rows="3"
+                        placeholder="e.g. Ristorante Da Vittorio needs 500g black winter truffle, delivery to Bergamo by March 25, budget EUR 600"></textarea>
+                    <div class="demo-buttons">
+                        <button class="btn-process" id="btn-process" onclick="processOrder()">Process Order</button>
+                        <button class="btn-load-demo" onclick="loadDemoQuery()">Load Demo Query</button>
+                    </div>
+                </div>
+
+                <!-- Pipeline Visualization -->
+                <div class="pipeline-container">
+                    <div class="pipeline-label">Agent Pipeline</div>
+                    <div class="pipeline-row">
+                        <div class="pipeline-step" id="pipe-intake" data-state="waiting">
+                            <div class="pipeline-step-name">Intake</div>
+                            <div class="pipeline-step-status">WAITING</div>
+                            <div class="pipeline-progress"><div class="pipeline-progress-fill"></div></div>
+                        </div>
+                        <div class="pipeline-arrow">&#8594;</div>
+                        <div class="pipeline-step" id="pipe-invoice" data-state="waiting">
+                            <div class="pipeline-step-name">Invoice</div>
+                            <div class="pipeline-step-status">WAITING</div>
+                            <div class="pipeline-progress"><div class="pipeline-progress-fill"></div></div>
+                        </div>
+                        <div class="pipeline-arrow">&#8594;</div>
+                        <div class="pipeline-step" id="pipe-compliance" data-state="waiting">
+                            <div class="pipeline-step-name">Compliance</div>
+                            <div class="pipeline-step-status">WAITING</div>
+                            <div class="pipeline-progress"><div class="pipeline-progress-fill"></div></div>
+                        </div>
+                        <div class="pipeline-arrow">&#8594;</div>
+                        <div class="pipeline-step" id="pipe-anomaly" data-state="waiting">
+                            <div class="pipeline-step-name">Anomaly</div>
+                            <div class="pipeline-step-status">WAITING</div>
+                            <div class="pipeline-progress"><div class="pipeline-progress-fill"></div></div>
+                        </div>
+                        <div class="pipeline-arrow">&#8594;</div>
+                        <div class="pipeline-step" id="pipe-procurement" data-state="waiting">
+                            <div class="pipeline-step-name">Supply</div>
+                            <div class="pipeline-step-status">WAITING</div>
+                            <div class="pipeline-progress"><div class="pipeline-progress-fill"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="demo-results" id="demo-results"></div>
+            </div>
+
+            <!-- ========== VIEW: ALERTS ========== -->
+            <div id="view-alerts" class="view">
+                <div class="view-header">
+                    <h2>Requires Your Decision</h2>
+                    <span class="count" id="alerts-count"></span>
+                </div>
+                <div id="alerts-container"></div>
+            </div>
+
+            <!-- ========== VIEW: ORDERS ========== -->
+            <div id="view-orders" class="view">
+                <div class="view-header">
+                    <h2>Orders Pipeline</h2>
+                    <span class="count" id="orders-count"></span>
+                </div>
+                <div class="orders-kanban">
+                    <div class="kanban-column" id="col-new">
+                        <div class="kanban-header new">
+                            <span>New</span>
+                            <span class="kanban-count" id="count-new">0</span>
+                        </div>
+                    </div>
+                    <div class="kanban-column" id="col-processing">
+                        <div class="kanban-header processing">
+                            <span>Processing</span>
+                            <span class="kanban-count" id="count-processing">0</span>
+                        </div>
+                    </div>
+                    <div class="kanban-column" id="col-review">
+                        <div class="kanban-header review">
+                            <span>Review</span>
+                            <span class="kanban-count" id="count-review">0</span>
+                        </div>
+                    </div>
+                    <div class="kanban-column" id="col-completed">
+                        <div class="kanban-header completed">
+                            <span>Completed</span>
+                            <span class="kanban-count" id="count-completed">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== VIEW: AGENT LOG ========== -->
+            <div id="view-agents" class="view">
+                <div class="view-header">
+                    <h2>Agent Activity Log</h2>
+                    <span class="count"><span class="live-dot">Live</span></span>
+                </div>
+                <div class="agent-filter-bar" id="agent-filter-bar"></div>
+                <div id="agent-log-container"></div>
+            </div>
+
+            <!-- ========== VIEW: INVOICES ========== -->
+            <div id="view-invoices" class="view">
+                <div class="view-header">
+                    <h2>Invoices & Payments</h2>
+                    <span class="count">Financial Overview</span>
+                </div>
+                <div class="kpi-row" id="invoice-kpi-row"></div>
+                <div id="invoices-container"></div>
+            </div>
+
+            <!-- ========== VIEW: PROCUREMENT ========== -->
+            <div id="view-procurement" class="view">
+                <div class="view-header">
+                    <h2>Procurement — Supply Matching</h2>
+                    <button class="btn-action" onclick="scanSuppliers()">Scan Suppliers</button>
+                </div>
+                <div class="procurement-section">
+                    <h3>Open Demand</h3>
+                    <div id="demand-container"></div>
+                </div>
+                <div class="procurement-section">
+                    <h3>Supplier Matches</h3>
+                    <div id="supplier-container"></div>
+                </div>
+                <div class="procurement-section">
+                    <h3>Alerts</h3>
+                    <div id="procurement-alerts"></div>
+                </div>
+            </div>
+
+            <!-- ========== VIEW: CHAT ASSISTANT ========== -->
+            <div id="view-chat" class="view">
+                <div class="view-header">
+                    <h2>Business Assistant</h2>
+                    <span class="count">Powered by Gemini</span>
+                </div>
+                <div class="chat-container" id="chat-container">
+                    <div class="chat-message assistant">
+                        <div class="chat-bubble">Hi! I'm your TartufAI business assistant. Ask me about stock levels, revenue, overdue invoices, client info, or anything about your business.</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Ask about your business... (e.g., 'What's our stock situation?')" onkeydown="if(event.key==='Enter')sendChat()">
+                    <button class="btn-process" onclick="sendChat()">Send</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal-overlay" id="order-modal" style="display:none">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Order Details</h3>
+                <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Agent Activity Bar (Footer) -->
+    <footer id="agent-bar">
+        <span class="agent-bar-entry" style="color: var(--text-muted);">Loading agent activity...</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

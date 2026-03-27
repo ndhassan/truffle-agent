@@ -1,0 +1,56 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD-2026-0153",
+      "client_id": "CLI-006",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 1500, "unit_price_kg": 1000, "line_total": 1500},
+        {"product_id": "CAT-004", "species": "Tuber aestivum", "quantity_g": 3000, "unit_price_kg": 400, "line_total": 1200},
+        {"product_id": "CAT-006", "species": "N/A", "quantity_g": 5000, "unit_price_kg": 140, "line_total": 700}
+      ],
+      "subtotal": 3400,
+      "delivery_date": "2026-03-28",
+      "destination": "Turin, Italy",
+      "status": "new",
+      "created_at": "2026-03-20T16:30:00Z",
+      "flags": [],
+      "agent_reasoning": "Bulk restock order from Eataly distributor. Regular pattern. Auto-approved.",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0148",
+      "client_id": "CLI-005",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 300, "unit_price_kg": 7200, "line_total": 2160},
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 800, "unit_price_kg": 1000, "line_total": 800},
+        {"product_id": "CAT-005", "species": "Tuber uncinatum", "quantity_g": 1500, "unit_price_kg": 520, "line_total": 780}
+      ],
+      "subtotal": 5084,
+      "delivery_date": "2026-03-26",
+      "destination": "Venice, Italy",
+      "status": "pending_review",
+      "created_at": "2026-03-18T10:00:00Z",
+      "flags": ["volume_spike", "high_value"],
+      "agent_reasoning": "Order volume 3.2x historical average for Hotel Cipriani. Total EUR 5,084 exceeds EUR 5,000 threshold. Possible Biennale prep but requires verification.",
+      "requires_human": true
+    },
+    {
+      "order_id": "ORD-2026-0149",
+      "client_id": "CLI-008",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 200, "unit_price_kg": 7200, "line_total": 1440},
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 300, "unit_price_kg": 1100, "line_total": 330}
+      ],
+      "subtotal": 1770,
+      "delivery_date": "2026-03-28",
+      "destination": "Copenhagen, Denmark",
+      "status": "pending_review",
+      "created_at": "2026-03-19T15:45:00Z",
+      "flags": ["new_client"],
+      "agent_reasoning": "First order from Noma Copenhagen. New client with no payment history. Requires human review and credit check.",
+      "requires_human": true
+    }
+  ],
+  "count": 15,
+  "_note": "Sample showing 3 of 15 pre-loaded orders. Full list available via GET /api/orders"
+}

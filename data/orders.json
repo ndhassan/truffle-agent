@@ -1,0 +1,242 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD-2026-0140",
+      "client_id": "CLI-004",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 200, "unit_price_kg": 6500, "line_total": 1300},
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 500, "unit_price_kg": 900, "line_total": 450}
+      ],
+      "subtotal": 1750,
+      "delivery_date": "2026-03-25",
+      "destination": "Milan, Italy",
+      "status": "delivered",
+      "created_at": "2026-03-05T08:30:00Z",
+      "flags": [],
+      "agent_reasoning": "Standard order from VIP client. Volume within normal range. Auto-approved.",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0141",
+      "client_id": "CLI-001",
+      "items": [
+        {"product_id": "CAT-003", "species": "Tuber melanosporum", "quantity_g": 400, "unit_price_kg": 920, "line_total": 368}
+      ],
+      "subtotal": 368,
+      "delivery_date": "2026-03-10",
+      "destination": "Bergamo, Italy",
+      "status": "delivered",
+      "created_at": "2026-03-06T10:15:00Z",
+      "flags": [],
+      "agent_reasoning": "Repeat order from Ristorante Da Vittorio. Standard volume. Auto-approved.",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0142",
+      "client_id": "CLI-006",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 1500, "unit_price_kg": 980, "line_total": 1470},
+        {"product_id": "CAT-004", "species": "Tuber aestivum", "quantity_g": 2000, "unit_price_kg": 400, "line_total": 800},
+        {"product_id": "CAT-006", "species": "N/A", "quantity_g": 3000, "unit_price_kg": 140, "line_total": 420}
+      ],
+      "subtotal": 2690,
+      "delivery_date": "2026-03-12",
+      "destination": "Turin, Italy",
+      "status": "invoiced",
+      "created_at": "2026-03-07T09:00:00Z",
+      "flags": [],
+      "agent_reasoning": "Bulk order from Eataly. Within normal distributor volume. Auto-approved.",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0143",
+      "client_id": "CLI-002",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 150, "unit_price_kg": 6500, "line_total": 975},
+        {"product_id": "CAT-005", "species": "Tuber uncinatum", "quantity_g": 300, "unit_price_kg": 450, "line_total": 135}
+      ],
+      "subtotal": 1110,
+      "delivery_date": "2026-03-15",
+      "destination": "Positano, Italy",
+      "status": "invoiced",
+      "created_at": "2026-03-08T14:20:00Z",
+      "flags": [],
+      "agent_reasoning": "VIP client Hotel Le Sirenuse. White Alba truffle order within range.",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0144",
+      "client_id": "CLI-003",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 800, "unit_price_kg": 900, "line_total": 720},
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 100, "unit_price_kg": 6500, "line_total": 650}
+      ],
+      "subtotal": 1370,
+      "delivery_date": "2026-03-16",
+      "destination": "Florence, Italy",
+      "status": "invoiced",
+      "created_at": "2026-03-09T11:00:00Z",
+      "flags": [],
+      "agent_reasoning": "Gucci Osteria standard monthly order. Premium products as expected.",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0145",
+      "client_id": "CLI-007",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 2000, "unit_price_kg": 1100, "line_total": 2200},
+        {"product_id": "CAT-004", "species": "Tuber aestivum", "quantity_g": 1500, "unit_price_kg": 480, "line_total": 720}
+      ],
+      "subtotal": 2920,
+      "delivery_date": "2026-03-18",
+      "destination": "London, United Kingdom",
+      "status": "invoiced",
+      "created_at": "2026-03-10T09:45:00Z",
+      "flags": ["export_uk"],
+      "agent_reasoning": "UK export order from Rinaldi Imports. Compliance check required for post-Brexit rules.",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0146",
+      "client_id": "CLI-004",
+      "items": [
+        {"product_id": "CAT-003", "species": "Tuber melanosporum", "quantity_g": 600, "unit_price_kg": 850, "line_total": 510}
+      ],
+      "subtotal": 510,
+      "delivery_date": "2026-03-22",
+      "destination": "Milan, Italy",
+      "status": "approved",
+      "created_at": "2026-03-14T08:00:00Z",
+      "flags": [],
+      "agent_reasoning": "Small follow-up order from Four Seasons. Within normal range.",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0147",
+      "client_id": "CLI-001",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 500, "unit_price_kg": 980, "line_total": 490},
+        {"product_id": "CAT-006", "species": "N/A", "quantity_g": 1000, "unit_price_kg": 140, "line_total": 140}
+      ],
+      "subtotal": 630,
+      "delivery_date": "2026-03-24",
+      "destination": "Bergamo, Italy",
+      "status": "approved",
+      "created_at": "2026-03-16T13:30:00Z",
+      "flags": [],
+      "agent_reasoning": "Repeat order from Da Vittorio. Black winter + truffle oil. Normal volume.",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0148",
+      "client_id": "CLI-005",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 400, "unit_price_kg": 5800, "line_total": 2320},
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 1800, "unit_price_kg": 980, "line_total": 1764},
+        {"product_id": "CAT-004", "species": "Tuber aestivum", "quantity_g": 2500, "unit_price_kg": 400, "line_total": 1000}
+      ],
+      "subtotal": 5084,
+      "delivery_date": "2026-03-26",
+      "destination": "Venice, Italy",
+      "status": "pending_review",
+      "created_at": "2026-03-18T10:00:00Z",
+      "flags": ["volume_spike", "high_value"],
+      "agent_reasoning": "Order volume 3.2x historical average for Hotel Cipriani. Total EUR 5,084 exceeds EUR 5,000 threshold. Possible Biennale prep but requires verification.",
+      "requires_human": true
+    },
+    {
+      "order_id": "ORD-2026-0149",
+      "client_id": "CLI-008",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 200, "unit_price_kg": 7200, "line_total": 1440},
+        {"product_id": "CAT-003", "species": "Tuber melanosporum", "quantity_g": 300, "unit_price_kg": 1050, "line_total": 315}
+      ],
+      "subtotal": 1755,
+      "delivery_date": "2026-03-28",
+      "destination": "Copenhagen, Denmark",
+      "status": "pending_review",
+      "created_at": "2026-03-19T15:45:00Z",
+      "flags": ["new_client"],
+      "agent_reasoning": "First order from Noma Copenhagen. New client with no payment history. Requires human review and credit check.",
+      "requires_human": true
+    },
+    {
+      "order_id": "ORD-2026-0150",
+      "client_id": "CLI-006",
+      "items": [
+        {"product_id": "CAT-005", "species": "Tuber uncinatum", "quantity_g": 1000, "unit_price_kg": 500, "line_total": 500}
+      ],
+      "subtotal": 500,
+      "delivery_date": "2026-03-27",
+      "destination": "Turin, Italy",
+      "status": "processing",
+      "created_at": "2026-03-20T16:00:00Z",
+      "flags": [],
+      "agent_reasoning": "Processing order from Eataly. Burgundy truffle request.",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0151",
+      "client_id": "CLI-003",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 600, "unit_price_kg": 900, "line_total": 540}
+      ],
+      "subtotal": 540,
+      "delivery_date": "2026-03-28",
+      "destination": "Florence, Italy",
+      "status": "new",
+      "created_at": "2026-03-21T08:30:00Z",
+      "flags": [],
+      "agent_reasoning": "",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0152",
+      "client_id": "CLI-002",
+      "items": [
+        {"product_id": "CAT-001", "species": "Tuber magnatum", "quantity_g": 100, "unit_price_kg": 6500, "line_total": 650},
+        {"product_id": "CAT-003", "species": "Tuber melanosporum", "quantity_g": 250, "unit_price_kg": 850, "line_total": 212.5}
+      ],
+      "subtotal": 862.5,
+      "delivery_date": "2026-03-29",
+      "destination": "Positano, Italy",
+      "status": "new",
+      "created_at": "2026-03-21T09:15:00Z",
+      "flags": [],
+      "agent_reasoning": "",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0153",
+      "client_id": "CLI-004",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 800, "unit_price_kg": 900, "line_total": 720},
+        {"product_id": "CAT-004", "species": "Tuber aestivum", "quantity_g": 1200, "unit_price_kg": 350, "line_total": 420},
+        {"product_id": "CAT-006", "species": "N/A", "quantity_g": 2000, "unit_price_kg": 120, "line_total": 240}
+      ],
+      "subtotal": 1380,
+      "delivery_date": "2026-03-30",
+      "destination": "Milan, Italy",
+      "status": "new",
+      "created_at": "2026-03-21T10:00:00Z",
+      "flags": [],
+      "agent_reasoning": "",
+      "requires_human": false
+    },
+    {
+      "order_id": "ORD-2026-0154",
+      "client_id": "CLI-007",
+      "items": [
+        {"product_id": "CAT-002", "species": "Tuber melanosporum", "quantity_g": 1000, "unit_price_kg": 1100, "line_total": 1100}
+      ],
+      "subtotal": 1100,
+      "delivery_date": "2026-03-20",
+      "destination": "London, United Kingdom",
+      "status": "rejected",
+      "created_at": "2026-03-13T11:30:00Z",
+      "flags": ["compliance_issue"],
+      "agent_reasoning": "Rejected: UK phytosanitary certificate expired at time of order. Client notified to resubmit after compliance resolved.",
+      "requires_human": false
+    }
+  ]
+}
