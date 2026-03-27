@@ -1,330 +1,201 @@
-# 🍄 UNCHAINED Hackathon — Truffle Sourcing Agent
+# TartufAI — Multi-Agent Order-to-Cash System
 
-**Event:** UNCHAINED AI Hackathon  
-**Date:** March 21, 2026  
-**Location:** Toolbox Coworking, Torino, Italy  
-**Team:** Hassan + 2 teammates  
+A multi-agent AI system that automates the B2B order-to-cash cycle for an Italian luxury truffle company. Built at the **UNCHAINED hackathon** in Torino, March 2026.
 
----
-
-## 🎯 What We're Building
-
-**Multi-agent AI system for truffle market sourcing and price intelligence**
-
-### The Problem
-The European truffle market (€3B annually) has zero price transparency:
-- Buyers must contact 5-10 suppliers to find availability
-- Prices vary wildly by region, season, quality
-- No centralized platform for comparison
-- Opaque grading standards
-- Time-consuming manual sourcing process
-
-### Our Solution
-Autonomous AI agent system that:
-1. Understands natural language purchase requests
-2. Searches multiple suppliers in parallel
-3. Analyzes pricing, quality, delivery speed
-4. Recommends best options with reasoning
-5. (Future) Contacts suppliers on buyer's behalf
-
-### Example Query
-```
-"Find 1 kg white truffle available in Europe under €2300/kg within 48 hours"
-```
-
-**Agent response:**
-```
-🏆 RECOMMENDATION
-
-Supplier: Tartufi Morra (Alba, Piedmont)
-Price: €2,200/kg (€100 below budget)
-Quality: 5.0/5 ⭐️⭐️⭐️⭐️⭐️
-Delivery: 24 hours
-Certification: DOP Alba
-Stock: 3.2 kg available
-
-Why: Highest quality (5.0/5), fastest delivery (24h), 
-and €100 under budget. Alba white truffles are premium.
-
-📌 Alternative: Urbani Tartufi (€1,950/kg, 48h delivery)
-   Reason: If you can wait 2 days, save €250/kg
-```
+Agents handle the mechanical work (parsing orders, generating invoices, checking export compliance, detecting anomalies, tracking payments, matching suppliers). Humans handle the judgment calls (negotiations, quality grading, strategic pricing).
 
 ---
 
-## 🏗️ Architecture
+## How It Works
+
+An order comes in as natural language. Six specialized agents process it through a pipeline, and the system pauses whenever a human decision is needed.
 
 ```
-┌─────────────────────────────────────────────────┐
-│           ORCHESTRATOR AGENT                     │
-│  (Gemini 2.0 Flash)                             │
-│  Parses query → Routes → Manages workflow       │
-└───────────────┬─────────────────────────────────┘
-                │
-    ┌───────────┴───────────┐
-    │                       │
-    ▼                       ▼
-┌─────────────┐     ┌─────────────┐
-│   SCANNER   │     │  ANALYZER   │
-│   AGENT     │────▶│   AGENT     │
-│             │     │             │
-│ Searches 3  │     │ Compares:   │
-│ sources in  │     │ • Price     │
-│ parallel:   │     │ • Quality   │
-│ • Supplier  │     │ • Speed     │
-│   database  │     │ • Seasonal  │
-│ • Google    │     │ • Stock     │
-│   Search    │     └──────┬──────┘
-│ • Market    │            │
-│   APIs      │            ▼
-└─────────────┘     ┌──────────────┐
-                    │ RECOMMENDER  │
-                    │   AGENT      │
-                    │              │
-                    │ Top 3 picks  │
-                    │ + reasoning  │
-                    │ + alternative│
-                    └──────────────┘
+"Da Vittorio needs 500g black truffle, delivery to Bergamo by March 25"
+
+          |
+          v
+  +------------------+
+  |  OrderIntakeAgent |  <-- Gemini parses natural language into structured data
+  +------------------+
+          |
+          v
+  +---------------------+
+  | InvoiceGeneratorAgent|  <-- Calculates pricing, tax, shipping, discounts
+  +---------------------+
+          |
+          v
+  +----------------------+
+  | ComplianceCheckerAgent|  <-- Verifies export rules, tariffs, certifications
+  +----------------------+
+          |
+          v
+  +--------------------+
+  | AnomalyDetectorAgent|  <-- Scores order against client history for red flags
+  +--------------------+
+
+  Standalone agents (run independently):
+  +-------------------+     +------------------+
+  | PaymentTrackerAgent|    | ProcurementAgent  |
+  | Overdue detection  |    | Supplier matching |
+  | Gemini reminders   |    | Always human-approved |
+  +-------------------+     +------------------+
 ```
 
-### Agent Responsibilities
-
-| Agent | Job | Model |
-|-------|-----|-------|
-| **Orchestrator** | Parse query, route tasks, manage state | Gemini 2.0 Flash |
-| **Scanner** | Parallel search across 3+ sources | Gemini 2.0 Flash |
-| **Analyzer** | Multi-criteria scoring (price, quality, speed) | Gemini 2.0 Flash |
-| **Recommender** | Personalized suggestions + reasoning | Gemini 2.0 Flash |
+Every agent returns `requires_human: true/false`. The orchestrator pauses the pipeline when human input is needed and resumes after the decision.
 
 ---
 
-## 🚀 Quick Start
+## The 6 Agents
+
+| Agent | What it does | Uses Gemini? |
+|-------|-------------|:---:|
+| **OrderIntakeAgent** | Parses natural language orders into structured data. Matches clients and products from the catalog. Flags new clients or ambiguous requests for human review. | Yes |
+| **InvoiceGeneratorAgent** | Calculates invoices with tier-based pricing, EU/international tax rules, cold-chain shipping, and volume discounts. Pure math, no AI needed. | No |
+| **ComplianceCheckerAgent** | Checks export regulations, tariff rates (US 12%, UK 8%, JP 5%), required certifications (phytosanitary, FDA, organic), and flags recent tariff changes. | No |
+| **AnomalyDetectorAgent** | Weighted scoring (volume 35%, value 30%, frequency 15%, new client 20%) against historical patterns. Flags volume spikes, unusual values, and new client orders. | No |
+| **PaymentTrackerAgent** | Scans outstanding invoices, classifies overdue status, drafts reminder emails via Gemini, escalates VIP and critical cases. | Yes |
+| **ProcurementAgent** | Matches demand to supplier inventory. Scores suppliers on reliability, price, proximity, certification, and recency. Always requires human approval — humans negotiate price and grade quality. | Yes |
+
+### Why some agents use Gemini and others don't
+
+Gemini is used only where natural language understanding or generation is needed (parsing freeform orders, writing payment reminders, explaining supplier recommendations). Invoice calculation, compliance rules, and anomaly scoring are deterministic — they use hardcoded rules and weighted formulas for reliability and speed.
+
+---
+
+## Human-in-the-Loop Design
+
+This isn't "AI replaces humans." Each agent has specific escalation rules:
+
+- **OrderIntake**: New client? Ambiguous product? -> Human reviews before proceeding
+- **InvoiceGenerator**: Discount above threshold? -> Human approves
+- **ComplianceChecker**: Recent tariff change? Missing certification? -> Human decides risk
+- **AnomalyDetector**: Score above threshold? -> Human investigates
+- **PaymentTracker**: VIP client overdue? -> Human handles relationship
+- **Procurement**: Always -> Human negotiates price and grades quality
+
+The Procurement agent is the clearest example: it scores and ranks suppliers, but buying truffles requires sensory judgment (smell, texture, freshness) and relationship-based negotiation that AI can't do.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Backend | Python 3, Flask, flask-cors |
+| AI | Google Gemini 2.5 Flash |
+| Frontend | Vanilla HTML/CSS/JS (dark theme operations dashboard) |
+| Database | SQLite (via custom db.py layer) |
+| Data | Synthetic JSON seed data for demo |
+| Environment | venv, python-dotenv |
+
+---
+
+## Quick Start
 
 ### Prerequisites
-- Python 3.10 or higher
-- Gemini API key (get free at https://ai.google.dev/)
-- 2 GB free disk space
 
-### Installation (5 minutes)
+- Python 3.10+
+- A Gemini API key ([get one free](https://ai.google.dev/))
 
-1. **Clone repository:**
+### Setup
+
 ```bash
-git clone <REPO_URL>
-cd unchained-team-repo
-```
+git clone https://github.com/ndhassan/truffle-agent.git
+cd truffle-agent
 
-2. **Install dependencies:**
-```bash
 python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate   # Windows: venv\Scripts\activate
+
 pip install -r requirements.txt
 ```
 
-3. **Set API key:**
-```bash
-export GOOGLE_API_KEY="your-gemini-api-key-here"
+Create a `.env` file:
+```
+GOOGLE_API_KEY=your-gemini-api-key-here
 ```
 
-4. **Test the agent:**
-```bash
-python foundation-agent.py "Find 100g black truffle, Turin, under €150"
-```
-
-**See SETUP.md for detailed instructions.**
-
----
-
-## 📚 Documentation
-
-- **SETUP.md** — Complete setup guide for team members
-- **BRIEF.md** — Full hackathon strategy, architecture, and timeline
-- **truffle-market-research.md** — Domain knowledge (species, pricing, seasonality)
-- **foundation-agent.py** — Single-agent prototype (working)
-- **orchestrator.py** — Multi-agent system (work in progress)
-
----
-
-## 🧪 Example Queries
+### Run
 
 ```bash
-# Basic query
-python foundation-agent.py "Find black truffle, 100g, Turin"
+python server.py
+# Open http://localhost:8080
+```
 
-# Premium request
-python foundation-agent.py "Find highest quality white truffle, 50g, Milan, budget €400"
+### Test an agent standalone
 
-# Budget constraint
-python foundation-agent.py "Cheapest black truffle, 200g, Barcelona"
-
-# Urgent delivery
-python foundation-agent.py "Black truffle, 150g, Rome, same day delivery"
+```bash
+python orchestrator.py "Da Vittorio needs 500g black truffle, Bergamo, March 25"
 ```
 
 ---
 
-## 📊 Current Status
+## API Endpoints
 
-| Component | Status | Notes |
-|-----------|--------|-------|
-| Foundation Agent | ✅ Working | Single agent with mock data |
-| Supplier Database | ✅ Complete | 15 suppliers, 5 truffle types |
-| Market Research | ✅ Complete | Pricing, seasonality, quality grading |
-| Multi-Agent System | 🚧 In Progress | Scanner, Analyzer, Recommender |
-| FastAPI Wrapper | 📋 Planned | REST API for frontend |
-| Web UI | 📋 Planned | Streamlit or React |
-| GCP Deployment | 📋 Planned | Cloud Run container |
-
----
-
-## 🎯 Hackathon Scoring Strategy
-
-### La Logica (Logic) — Agent Architecture
-**How we win:**
-- Hierarchical + parallel architecture (not just sequential)
-- Conditional routing (Orchestrator adapts to data availability)
-- Multi-criteria decision making (price, quality, speed, seasonality)
-- Human-in-the-loop for outreach (safety + trust)
-
-### L'Impatto (Impact) — Real Problem Solving
-**How we win:**
-- €3B market with zero existing solutions
-- Domain expert on team (truffle sector connections)
-- Scalable to other luxury markets (saffron, caviar, wagyu)
-- Immediate business case (restaurants, distributors, chefs)
-
-### L'Interfaccia (Interface) — Usability
-**How we win:**
-- Natural language queries (no forms, dropdowns, or technical jargon)
-- Clear reasoning ("Why this supplier?" explained)
-- Alternative suggestions (not just one answer)
-- JSON output for API integration
-
----
-
-## 💰 Cost Estimate
-
-**Gemini 1.5 Flash pricing:**
-- Input: $0.075 / 1M tokens
-- Output: $0.30 / 1M tokens
-
-**Per query cost:** ~$0.00008 (~600 tokens total)
-
-**Demo day (50 queries):** <$0.01 ✅
-
-**Monthly operation (10K queries):** ~$0.80 ✅
-
----
-
-## 🏆 Competitive Edges
-
-1. **Domain expertise** — Teammate with truffle sector connections
-2. **Unique niche** — No one else does truffles at hackathons
-3. **Luxury angle** — Memorable, premium positioning
-4. **Scalable story** — Pattern applies to any opaque market
-5. **Pre-built foundation** — Arrive with working prototype
-6. **Real agent experience** — Team runs MetaClaw (OpenClaw multi-agent system)
-7. **Google-native stack** — ADK + Gemini = speaks sponsor's language
-
----
-
-## 📅 Timeline
-
-### Pre-Hackathon (March 11-20)
-- [x] Domain research (truffle market, pricing, seasonality)
-- [x] Foundation agent (single agent with mock data)
-- [x] Team repository setup
-- [ ] Multi-agent system (Scanner, Analyzer, Recommender)
-- [ ] FastAPI wrapper (optional)
-- [ ] GCP deployment test (optional)
-
-### Hackathon Day (March 21)
-- 9:00-11:00: Check-in, listen for challenge constraints
-- 11:00-14:00: Code enhancements (add features, polish)
-- 14:00-15:30: UI integration, testing
-- 15:30-16:30: Error handling, demo prep
-- 16:30-17:00: Pitch rehearsal
-- 17:00: Submit
-- 18:00: Present
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| **AI Framework** | Google ADK | Multi-agent orchestration |
-| **LLM** | Gemini 2.0 Flash | Fast, cheap, Google-native |
-| **Language** | Python 3.11 | Google ADK is Python-first |
-| **API** | FastAPI (optional) | REST endpoints for frontend |
-| **UI** | Streamlit (optional) | Quick prototyping |
-| **Deployment** | Cloud Run | Serverless, auto-scaling |
-| **Database** | Firestore (optional) | State persistence |
-| **Search** | Google Search API | Real-time supplier discovery |
-
----
-
-## 🎤 Pitch (5 Minutes)
-
-### 1. Hook (30 sec)
-"How much does a kilogram of white truffle cost in Milan right now? You don't know. Chefs don't know. Even distributors don't know without calling 10 suppliers. That's a €3 billion market with zero transparency."
-
-### 2. Solution (30 sec)
-"We built an autonomous AI agent that solves this in 10 seconds. Natural language query in, best deal out."
-
-### 3. Demo (90 sec)
 ```
-Query: "Find 1 kg white truffle, Milan, budget €2,500"
-
-[Live demo showing:]
-→ Agent parsing query
-→ Parallel supplier search
-→ Price comparison table
-→ Recommendation with reasoning
-→ Alternative suggestions
+GET  /                          Dashboard UI
+GET  /api/orders                List all orders
+POST /api/orders/process        Submit a new order (natural language)
+POST /api/orders/<id>/approve   Human approves an order
+POST /api/orders/<id>/reject    Human rejects an order
+GET  /api/invoices              List invoices
+GET  /api/payments              Payment status summary
+GET  /api/alerts                Pending human decisions
+POST /api/alerts/<id>/resolve   Resolve an alert
+GET  /api/procurement           Supplier matches
+POST /api/procurement/scan      Run a procurement scan
+GET  /api/agents/log            Agent activity feed
+POST /api/demo/run              Full pipeline (no pauses, for live demo)
 ```
 
-### 4. Architecture (30 sec)
-"Four specialized agents work together: Scanner searches in parallel, Analyzer compares 6 criteria, Recommender explains the best choice, and Orchestrator manages the workflow."
+---
 
-### 5. Business Case (30 sec)
-"Restaurants waste hours sourcing. Our system does it in seconds. Subscription model: €199/month for buyers, commission model for suppliers. Today truffles, tomorrow saffron, caviar, wagyu — any opaque luxury market."
+## Project Structure
 
-### 6. Close (30 sec)
-"We have a domain expert on our team, a working prototype, and a $10B+ market opportunity. Thank you."
+```
+truffle-agent/
+├── agents/
+│   ├── order_intake.py          # NLP order parsing (Gemini)
+│   ├── invoice_generator.py     # Pricing + tax calculation
+│   ├── compliance_checker.py    # Export rules + tariffs
+│   ├── anomaly_detector.py      # Weighted anomaly scoring
+│   ├── payment_tracker.py       # Overdue detection + reminders (Gemini)
+│   ├── procurement.py           # Supplier matching + scoring (Gemini)
+│   └── utils.py                 # Shared helpers
+├── data/                        # Synthetic JSON data (clients, catalog, orders, etc.)
+├── demo-ui/                     # Dashboard frontend
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
+├── orchestrator.py              # Pipeline orchestration + human checkpoints
+├── server.py                    # Flask API server
+├── db.py                        # SQLite database layer
+├── requirements.txt
+└── 01-REQUIREMENTS/             # Design docs (SRS, architecture, UI spec, phases)
+```
 
 ---
 
-## 👥 Team Roles
+## Design Decisions
 
-| Name | Role | Responsibilities |
-|------|------|-----------------|
-| Hassan | Lead Developer | Architecture, agent logic, deployment |
-| Teammate 1 | Domain Expert | Truffle market data, supplier contacts, pitch validation |
-| Teammate 2 | TBD | UI, testing, presentation support |
+**Why Flask, not FastAPI?** Hackathon speed. Flask serves static files, JSON APIs, and the dashboard from a single file with zero configuration.
 
----
+**Why SQLite, not just JSON files?** Started with JSON, migrated to SQLite mid-hackathon for concurrent access and query flexibility. The `db.py` layer abstracts this so agents don't care about storage.
 
-## 📞 Contact
+**Why vanilla JS, not React?** The frontend is an operations dashboard, not an app. No build step, no node_modules, instant reload. Every minute counts at a hackathon.
 
-**Team Leader:** Hassan  
-**Repository:** [REPO_URL]  
-**Event Organizers:** unchained@jetop.com  
-**Event Site:** unchained.jetop.com  
+**Why synthetic data?** Real truffle pricing is confidential. We generated realistic data (15 suppliers, 5 truffle species, seasonal pricing curves, client histories) to make the demo convincing.
 
 ---
 
-## ✅ Pre-Hackathon Checklist
+## Built At
 
-- [ ] Everyone has cloned repo
-- [ ] Everyone has tested foundation agent (5 queries each)
-- [ ] Everyone has read BRIEF.md
-- [ ] Everyone has Gemini API key
-- [ ] Pitch drafted and rehearsed
-- [ ] Backup demo video recorded (in case live demo fails)
-- [ ] Roles assigned (who codes, who presents, who tests)
-- [ ] Laptop charged, power adapter packed
-- [ ] Sleep 7+ hours night before
+**UNCHAINED AI Hackathon** — Toolbox Coworking, Torino, Italy — March 21, 2026
+
+Team of 3. Built in one day. Competing against 32 teams.
 
 ---
 
-**Let's win this. 🍄🏆**
+## License
+
+MIT
